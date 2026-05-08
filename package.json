@@ -1,0 +1,25 @@
+{
+  "name": "sorpresa-guagua-2026",
+  "version": "1.0.0",
+  "description": "",
+  "main": "confetti.js",
+  "scripts": {
+    "deploy": "gh-pages -d . --dotfiles --no-history",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Frank345-sys/sorpresa-guagua-2026.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Frank345-sys/sorpresa-guagua-2026/issues"
+  },
+  "homepage": "https://frank345-sys.github.io/sorpresa-guagua-2026/",
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}
