@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <title>Feliz Cumpleaños</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!--Confeti Atras-->
+    <canvas id="canvas1"></canvas>
+    <img
+      class="decoracion-bandera"
+      src="recursos/decoration-flag.png"
+      alt="Banderines decorativos"
+    />
+    <img
+      class="decoracion-regalo decoracion-regalo-izquierda"
+      src="recursos/regalos-izquierda.png"
+      alt="Regalos decorativos izquierda"
+    />
+    <img
+      class="decoracion-regalo decoracion-regalo-derecha"
+      src="recursos/regalos-derecha.png"
+      alt="Regalos decorativos derecha"
+    />
+    <div class="globos-animados" id="globosAnimados" aria-hidden="true"></div>
+
+    <div class="contenedor">
+      <!-- PortaRetrato -->
+      <div class="portaretrato-pastel-caja">
+        <div class="portaretrato">
+          <div class="marco">
+            <img src="recursos/guagua.jpeg" alt="Foto" />
+          </div>
+          <div class="soporte-marco"></div>
+        </div>
+
+        <!-- Pastel de cumpleaños -->
+        <div class="pastel-cumpleaños">
+          <div class="pastel">
+            <div class="chocolate"></div>
+          </div>
+          <div class="vela"></div>
+          <div class="llama"></div>
+        </div>
+
+        <!--Caja De Regalo-->
+        <div class="caja-wrapper">
+          <div class="caja">
+            <div class="cinta-de-regalo">
+              <div class="cinta-de-regalo-izquierda"></div>
+              <div class="cinta-de-regalo-derecha"></div>
+              <div class="cinta-de-regalo-centro"></div>
+            </div>
+            <div class="regalos">
+              <div class="regalo-sombra"></div>
+            </div>
+            <div class="regalo"></div>
+            <div class="icono-estrella estrella1"></div>
+            <div class="icono-estrella estrella2"></div>
+            <div class="icono-estrella estrella3"></div>
+            <div class="icono-estrella estrella4"></div>
+            <div class="icono-estrella estrella5"></div>
+          </div>
+        </div>
+
+        <!--Mensaje Feliz Cumpleaños-->
+        <div class="happy-birthday hidden-until-lights-on">
+          ¡Feliz Cumpleaños Guagua!
+        </div>
+      </div>
+
+      <!--Mesa-->
+      <div class="soporte"></div>
+    </div>
+
+    <!-- Carta Modal -->
+    <div class="modal-carta" id="modalCarta">
+      <div class="book">
+        <div class="book-spine"></div>
+        <div class="pages-area">
+          <!-- Portada -->
+          <div class="page page-cover active" id="p0">
+            <div class="page-lines"></div>
+            <div class="cover-letter">✉️</div>
+            <div class="cover-title">Para Guagua</div>
+            <div class="cover-sub">Con todo el cariño del mundo</div>
+            <div class="cover-date">Mayo, 2026</div>
+            <div class="corner-fold"></div>
+            <span class="page-num">portada</span>
+          </div>
+
+          <!-- Página 1 -->
+          <div class="page" id="p1">
+            <div class="page-lines"></div>
+            <div class="page-heading">El inicio de algo increíble 🎉</div>
+            <p class="page-body">
+              El día que nos conocimos fue en una videollamada cuando
+              estudiábamos desarrollo web en TripleTen —que antes se llamaba
+              Practicum— (que por cierto nunca terminamos, ¡jajaja!). No
+              recuerdo la fecha exacta, pero tenías dudas y recuerdo que
+              preguntaste en el grupo de Slack, y yo estaba ahí.
+              <br /><br />
+              Esa primera videollamada fue el inicio de algo que ninguno de los
+              dos esperaba: una amistad de verdad, nacida entre horas de
+              aprendizaje, errores de código y muchas risas 🤣.
+            </p>
+            <div class="corner-fold"></div>
+            <span class="page-num">1</span>
+          </div>
+
+          <!-- Página 2 -->
+          <div class="page" id="p2">
+            <div class="page-lines"></div>
+            <div class="page-heading">Los buenos momentos ✨</div>
+            <p class="page-body">
+              Aún recuerdo los buenos momentos, parecia que fue hace poco, las
+              videollamadas duraban horas... Y aun que a veces me decias que no
+              querias molestarme, la verdad siempre disfrutaba de tu compañia y
+              de ayudarte en lo que pudiera obvio.
+              <br /><br />
+              Y aunque yo era el que te "enseñaba", la realidad era que el que
+              aprendía más era yo de ti. Siempre agradecí tu cariño, tu ayuda
+              incondicional, los consejos y los regalos que me dabas. ¡Aún tengo
+              mi poderosísimo bucket! Jajaja 😎, mi mamá perdió el suyo pero no
+              te preocupes, ya la regañé por ti. 😄
+            </p>
+            <div class="corner-fold"></div>
+            <span class="page-num">2</span>
+          </div>
+
+          <!-- Página 3 -->
+          <div class="page" id="p3">
+            <div class="page-lines"></div>
+            <div class="page-heading">Lo que quiero decirte 💛</div>
+            <p class="page-body">
+              Eres una persona increíble, a la que quiero y aprecio mucho. Sé
+              que he estado muy ausente, lo lamento mucho. Han pasado muchas
+              cosas y siempre termino quedando mal... pero nunca dejé de
+              preocuparme por ti y de saber si estabas bien.
+              <br /><br />
+              Por lo que he visto y de la ultima vez que hablamos, se que has
+              estado saliendo, conociendo lugares nuevos y ayudando a tu hermano
+              con la música. ¡Eso me alegra muchísimo de verdad! 🤗, y espero
+              que sigas con eso, que sigas explorando y que sigas ayudando a tu
+              hermano con su música y que sigas disfrutando de la vida.
+            </p>
+            <div class="corner-fold"></div>
+            <span class="page-num">3</span>
+          </div>
+
+          <!-- Página 4 -->
+          <div class="page" id="p4">
+            <div class="page-lines"></div>
+            <div class="page-heading">Mi promesa 🤞🏻</div>
+            <p class="page-body">
+              No he sido muy buen amigo, prometo estar más presente. Por último
+              quiero que sepas que siempre será un placer ayudarte, y espero
+              seguir compartiendo momentos contigo a pesar de la distancia.
+              <br /><br />
+              Gracias por ser parte de mi vida. Te quiero mucho. 🤍, te mando un
+              abrazo virtual y te deseo un feliz cumpleaños.
+            </p>
+            <div class="firma">
+              Con todo el cariño,<br /><strong>Frank</strong>
+            </div>
+            <div class="corner-fold"></div>
+            <span class="page-num">4</span>
+          </div>
+        </div>
+
+        <div class="book-nav">
+          <button id="bookPrev" disabled>← Anterior</button>
+          <div class="nav-dots" id="bookDots"></div>
+          <button id="bookNext">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+
+    <!--Confeti Delante-->
+    <canvas id="canvas2"></canvas>
+
+    <!--Todo Oscuro-->
+    <audio id="cancion" src="recursos/cancion.mp3" preload="auto"></audio>
+    <div class="overlay" id="introOverlay">
+      <button class="light-switch" id="lightSwitch" aria-label="Encender luces">
+        <span class="switch-plate">
+          <span class="switch-toggle"></span>
+        </span>
+        <span class="switch-label">Enciende la luz</span>
+      </button>
+    </div>
+
+    <script src="confetti.js"></script>
+    <script src="Sorpresa.js"></script>
+  </body>
+</html>
