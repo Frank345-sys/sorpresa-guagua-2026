@@ -1,0 +1,1119 @@
+html {
+  overflow: hidden;
+}
+
+body {
+  background-color: rgba(255, 182, 193, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Decoraciones de fondo */
+.decoracion-bandera {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.decoracion-regalo {
+  position: fixed;
+  bottom: 0;
+  width: clamp(120px, 22vw, 260px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.decoracion-regalo-izquierda {
+  left: 0;
+}
+
+.decoracion-regalo-derecha {
+  right: 0;
+}
+
+/* Globos flotando */
+.globos-animados {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.globo-item {
+  position: absolute;
+  bottom: -260px;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform, opacity;
+  z-index: 4;
+}
+
+.globo-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.globo-pop {
+  animation: explotar-globo 0.24s ease-out forwards;
+}
+
+@keyframes explotar-globo {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+/*Confeti Atras*/
+#canvas1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/*Ajustamos para dejarlo en caida [contendor  de los objetos / mesa]*/
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Portaretrato + pastel + caja de regalo */
+.portaretrato-pastel-caja {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 520px;
+  gap: 20px;
+  position: relative;
+  bottom: -50px;
+}
+
+/* Mesa */
+.soporte {
+  position: relative;
+  width: 500px;
+  left: -20px;
+  bottom: -50px;
+  height: 20px;
+  border-radius: 100px;
+  background-color: #4a4a4a;
+}
+
+.soporte::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 1000px;
+  background-color: #4a4a4a;
+  left: 195px;
+  top: 18px;
+}
+
+.soporte::after {
+  content: "";
+  position: absolute;
+  background-color: rgba(255, 182, 193, 1);
+  width: 95px;
+  height: 1000px;
+  border-radius: 30px 30px 0 0;
+  left: 136px;
+  top: 20px;
+  box-shadow: 125px 0 rgba(255, 182, 193, 1);
+}
+
+/*PortaRetrato*/
+.portaretrato {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.marco {
+  width: 50px;
+  height: 50px;
+  padding: 5px;
+  background-color: #bb7d4e;
+  border: 5px solid #8a5e3c;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marco img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.soporte-marco {
+  width: 50px;
+  height: 15px;
+  background-color: #8a5e3c;
+  margin-top: -5px;
+  clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
+}
+
+/* Pastel de cumpleaños */
+.pastel-cumpleaños {
+  position: relative;
+  width: 274px; /* mismo ancho que el pastel */
+  height: 180px; /* espacio para pastel + vela + llama */
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.pastel {
+  position: absolute;
+  overflow: hidden;
+  width: 274px;
+  height: 140px;
+  background-color: #fde8c8;
+  bottom: 0; /* pegada abajo del contenedor */
+  left: 0; /* centrada horizontalmente */
+  border-radius: 30px 30px 0 0;
+}
+
+.pastel:before {
+  content: "";
+  position: absolute;
+  background-color: #ff9393;
+  width: 275px;
+  height: 15px;
+  top: 75px;
+  box-shadow: 0 30px #ff9393;
+}
+
+.pastel:after {
+  content: "";
+  position: absolute;
+  background-color: #ff5959;
+  width: 275px;
+  height: 40px;
+}
+
+.chocolate {
+  position: absolute;
+  background-color: #ff5959;
+  width: 25px;
+  height: 45px;
+  top: 25px;
+  left: 0;
+  z-index: 1;
+  border-radius: 50px;
+  box-shadow:
+    25px 2px #fde8c8,
+    50px -10px #ff5959,
+    75px -5px #fde8c8,
+    100px 3px #ff5959,
+    125px 0px #fde8c8,
+    150px -5px #ff5959,
+    175px 3px #fde8c8,
+    200px -5px #ff5959,
+    225px -10px #fde8c8,
+    250px 4px #ff5959;
+}
+
+.vela {
+  position: absolute;
+  width: 15px;
+  height: 70px;
+  background-color: white;
+  bottom: 140px; /* encima del pastel */
+  left: calc(50% - 7.5px); /* centrada */
+  box-shadow: inset 0 -10px #ff6f61;
+}
+
+.vela:before {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: #ff6f61;
+  top: 10px;
+  box-shadow: 0 25px #ff6f61;
+}
+
+.vela:after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 15px;
+  background-color: black;
+  top: -15px;
+  left: 6px;
+}
+
+.llama {
+  position: absolute;
+  bottom: 210px; /* encima de la vela */
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 30px;
+  background: radial-gradient(
+    ellipse at bottom,
+    rgba(255, 255, 180, 1) 0%,
+    rgba(255, 200, 0, 0.9) 50%,
+    rgba(255, 120, 0, 0.6) 80%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  filter: blur(0.5px);
+  animation: flama 0.15s infinite alternate ease-in-out;
+  opacity: 0.95;
+  z-index: 4;
+}
+
+@keyframes flama {
+  from {
+    transform: scale(1, 1) translateY(0);
+    background: radial-gradient(
+      ellipse at bottom,
+      rgba(255, 255, 180, 1) 0%,
+      rgba(255, 200, 0, 0.9) 50%,
+      rgba(255, 120, 0, 0.6) 80%,
+      transparent 100%
+    );
+  }
+  50% {
+    transform: scale(1.1, 1.2) translateY(-2px);
+    background: radial-gradient(
+      ellipse at bottom,
+      rgba(255, 255, 200, 1) 0%,
+      rgba(255, 170, 0, 0.85) 50%,
+      rgba(255, 80, 0, 0.5) 80%,
+      transparent 100%
+    );
+  }
+  to {
+    transform: scale(0.9, 1.05) translateY(1px);
+    background: radial-gradient(
+      ellipse at bottom,
+      rgba(255, 250, 180, 1) 0%,
+      rgba(255, 190, 0, 0.88) 50%,
+      rgba(255, 90, 0, 0.55) 80%,
+      transparent 100%
+    );
+  }
+}
+
+/*Todo Oscuro*/
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: black;
+  opacity: 1;
+  z-index: 9999;
+  transition: opacity 1.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.light-switch {
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.switch-plate {
+  width: 84px;
+  height: 124px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #f5f5f5, #d8d8d8);
+  border: 3px solid #bcbcbc;
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.45),
+    inset 0 2px 2px rgba(255, 255, 255, 0.75);
+  position: relative;
+  display: block;
+}
+
+.switch-plate .switch-toggle {
+  position: absolute;
+  top: calc(50% - 20px);
+  left: calc(50% - 12px);
+  width: 24px;
+  height: 40px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f7f7f7, #d5d5d5);
+  border: 2px solid #b3b3b3;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.8),
+    0 2px 4px rgba(0, 0, 0, 0.28);
+}
+
+.switch-label {
+  color: #f2f2f2;
+  font-family: "Pacifico", cursive;
+  font-size: 28px;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.12);
+}
+
+#introOverlay.turning-on .switch-plate .switch-toggle {
+  transform: translateY(-16px);
+  transition: transform 0.18s ease;
+}
+
+.caja-wrapper {
+  transform: scale(0.75);
+  transform-origin: center bottom; /* para que se reduzca hacia el centro y desde la base */
+}
+
+/*Regalo De Cumpleaños*/
+.caja {
+  position: relative;
+  left: -20px;
+  width: 150px; /* ancho del objeto */
+  height: 180px; /* alto total (caja + cinta + estrellas)*/
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+/* Elementos de la caja */
+.cinta-de-regalo,
+.cinta-de-regalo-izquierda,
+.cinta-de-regalo-derecha,
+.cinta-de-regalo-centro,
+.regalos,
+.regalo-sombra,
+.regalo {
+  position: absolute;
+}
+
+.cinta-de-regalo {
+  bottom: 100px; /* ajustado para que quede encima */
+  left: calc(50% - 17px);
+  width: 34px;
+  height: 23px;
+  animation: cinta 1.5s ease-in-out infinite;
+}
+
+.cinta-de-regalo-centro {
+  border-radius: 12px;
+  width: 100%;
+  height: 100%;
+  background-color: #d22d2d;
+}
+
+.cinta-de-regalo-izquierda,
+.cinta-de-regalo-derecha {
+  box-shadow: 0 0 0 8px #fe3f3f inset;
+  top: 3.4px;
+  width: 45px;
+  height: 57px;
+  background-color: #d22d2d;
+}
+
+.cinta-de-regalo-izquierda {
+  border-radius: 17px 0 34px 11px / 17px 0 34px 40px;
+  right: calc(100% - 12px);
+  transform: rotate(35deg);
+  transform-origin: 100% 15%;
+}
+.cinta-de-regalo-izquierda::before {
+  background-color: #fe3f3f;
+  border-radius: inherit;
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 42%, 100% 12%, 100% 100%, 0 100%);
+}
+
+.cinta-de-regalo-derecha {
+  border-radius: 0 17px 11px 34px / 0 17px 40px 34px;
+  left: calc(100% - 12px);
+  transform: rotate(-35deg);
+  transform-origin: 0% 15%;
+}
+
+.cinta-de-regalo-derecha::before {
+  background-color: #fe3f3f;
+  border-radius: inherit;
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 12%, 100% 42%, 100% 100%, 0 100%);
+}
+
+/* Base de la caja */
+.regalos {
+  animation: base 1.5s ease-in-out infinite;
+  background:
+    linear-gradient(#fe3f3f, #fe3f3f) 50% 50% / 32px 100% no-repeat,
+    #e9e3e3;
+  border-radius: 16px;
+  bottom: 0;
+  left: calc(50% - 60.2px);
+  width: 120.4px;
+  height: 80px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.regalo {
+  animation: techo 1.5s ease-in-out infinite;
+  background:
+    linear-gradient(#fe3f3f, #fe3f3f) 50% 50% / 32px 101% no-repeat,
+    #efffee;
+  bottom: 77px;
+  left: calc(50% - 66.5px);
+  width: 133px;
+  height: 34px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.regalo-sombra {
+  animation: sombra 1.5s ease-in-out infinite;
+  background-color: #00000010;
+  bottom: 77px;
+  left: calc(50% - 76.5px);
+  width: 133px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+/* Estrellas animadas */
+.icono-estrella {
+  position: absolute;
+  background-color: #fcff50;
+  clip-path: polygon(
+    50% 0,
+    65% 35%,
+    100% 50%,
+    65% 65%,
+    50% 100%,
+    35% 65%,
+    0 50%,
+    35% 35%
+  );
+}
+
+.estrella1 {
+  animation: estrella1 1.5s ease-in-out infinite;
+  animation-delay: calc(1.5s * 0.5);
+  bottom: 20px;
+  left: 120px;
+  width: 28px;
+  height: 28px;
+}
+.estrella2 {
+  animation: estrella2 1.5s ease-in-out infinite;
+  animation-delay: calc(1.5s * 0.125);
+  top: 10px;
+  left: 100px;
+  width: 28px;
+  height: 28px;
+}
+.estrella3 {
+  animation: estrella1 1.5s ease-in-out infinite;
+  animation-delay: calc(1.5s * 0.25);
+  top: 60px;
+  left: 50px;
+  width: 20px;
+  height: 20px;
+}
+.estrella4 {
+  animation: estrella2 1.5s ease-in-out infinite;
+  bottom: 5px;
+  left: 20px;
+  width: 28px;
+  height: 28px;
+}
+.estrella5 {
+  animation: estrella2 1.5s ease-in-out infinite;
+  animation-delay: calc(1.5s * 0.375);
+  top: 20px;
+  left: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+/*Animaciones Regalo*/
+@keyframes cinta {
+  from,
+  50% {
+    transform: translateY(0) rotate(0);
+  }
+  62.5% {
+    transform: translateY(75%) rotate(0);
+  }
+  68.75% {
+    transform: translateY(-37.5%) rotate(15deg);
+  }
+  75% {
+    transform: translateY(-150%) rotate(5deg);
+  }
+  87.5% {
+    transform: translateY(65%) rotate(-3deg);
+  }
+  to {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@keyframes base {
+  from,
+  50% {
+    transform: translateY(0) scale(1, 1);
+  }
+  62.5% {
+    transform: translateY(4%) scale(1.12, 0.89);
+  }
+  75% {
+    transform: translateY(-11%) scale(0.92, 1.1);
+  }
+  87.5% {
+    transform: translateY(0%) scale(1.05, 0.9);
+  }
+  to {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes techo {
+  from,
+  50% {
+    transform: translateY(0) scale(1, 1) rotate(0);
+  }
+  62.5% {
+    animation-timing-function: ease-in;
+    transform: translateY(45%) scale(1.14, 0.95) rotate(0);
+  }
+  68.75% {
+    animation-timing-function: ease-out;
+    transform: translateY(-22.5%) scale(1.05, 1.03) rotate(15deg);
+  }
+  75% {
+    animation-timing-function: ease-out;
+    transform: translateY(-90%) scale(0.96, 1.1) rotate(5deg);
+  }
+  87.5% {
+    transform: translateY(30%) scale(1.12, 0.93) rotate(-3deg);
+  }
+  to {
+    transform: translateY(0) scale(1, 1) rotate(0);
+  }
+}
+
+@keyframes sombra {
+  from,
+  50% {
+    transform: translateY(0) scale(1, 1) rotate(0);
+  }
+  62.5% {
+    animation-timing-function: ease-in;
+    transform: translateY(10%) scale(1.14, 0.95) rotate(0);
+  }
+  68.75% {
+    animation-timing-function: ease-out;
+    transform: translateY(-10%) scale(1.05, 1.03) rotate(15deg);
+  }
+  75% {
+    animation-timing-function: ease-out;
+    transform: translateY(-30%) scale(0.96, 1.1) rotate(5deg);
+  }
+  87.5% {
+    transform: translateY(10%) scale(1.12, 0.93) rotate(-3deg);
+  }
+  to {
+    transform: translateY(0) scale(1, 1) rotate(0);
+  }
+}
+
+@keyframes estrella1 {
+  from {
+    transform: scale(0) rotate(0);
+  }
+  25% {
+    animation-timing-function: ease-out;
+    transform: scale(1) rotate(0.25turn);
+  }
+  50%,
+  to {
+    transform: scale(0) rotate(0.5turn);
+  }
+}
+
+@keyframes estrella2 {
+  from {
+    transform: scale(0) rotate(0);
+  }
+  25% {
+    animation-timing-function: ease-out;
+    transform: scale(1) rotate(-0.25turn);
+  }
+  50%,
+  to {
+    transform: scale(0) rotate(-0.5turn);
+  }
+}
+
+/*Mensaje*/
+.happy-birthday {
+  position: absolute;
+  top: -140px; /* Ajusta la distancia vertical desde el pastel */
+  text-align: center;
+  transform: translateX(-50%);
+  font-family: "Pacifico", cursive;
+  font-size: 40px;
+  color: #ff4d6d;
+  user-select: none;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+  opacity: 1;
+  transition: opacity 0.6s ease;
+  animation:
+    flotar 2s ease-in-out infinite,
+    brillo 1.5s infinite;
+}
+
+.happy-birthday.hidden-until-lights-on {
+  opacity: 0;
+}
+
+/* Modal */
+.modal-carta {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-carta.activo {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Libro */
+.book {
+  position: relative;
+  width: 580px;
+  max-width: calc(100vw - 32px);
+  background: #fff9f5;
+  border-radius: 4px 16px 16px 4px;
+  box-shadow:
+    -6px 0 0 #d4a87a,
+    -10px 0 0 #c9975d,
+    -14px 0 0 #be8640,
+    8px 8px 40px rgba(0, 0, 0, 0.55);
+  border: 1px solid #e8d8c4;
+  overflow: hidden;
+}
+
+.book-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background: linear-gradient(to right, #be8640, #d4a87a);
+  border-radius: 4px 0 0 4px;
+  z-index: 10;
+}
+
+.pages-area {
+  margin-left: 14px;
+  position: relative;
+  min-height: 380px;
+}
+
+.page {
+  display: none;
+  padding: 2rem 2.5rem 1.5rem 2rem;
+  min-height: 360px;
+  position: relative;
+  font-family: Georgia, serif;
+  color: #2c1a0e;
+  animation: pageIn 0.35s ease;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.page-lines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    #f0e8dd 31px,
+    #f0e8dd 32px
+  );
+  pointer-events: none;
+  margin-top: 3.5rem;
+  margin-left: 14px;
+}
+
+.page-cover {
+  background: linear-gradient(135deg, #fff0e6 0%, #fde8d8 100%);
+}
+
+.page.page-cover.active {
+  justify-content: center;
+  align-items: center;
+}
+
+.cover-letter {
+  text-align: center;
+  font-size: 42px;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.page-num {
+  position: absolute;
+  bottom: 14px;
+  right: 24px;
+  font-size: 12px;
+  color: #b89070;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+.cover-title {
+  text-align: center;
+  font-size: 26px;
+  font-family: Georgia, serif;
+  color: #c0504d;
+  font-style: italic;
+  font-weight: normal;
+  margin-bottom: 6px;
+}
+
+.cover-sub {
+  text-align: center;
+  font-size: 13px;
+  color: #b07060;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.cover-divider {
+  width: 60px;
+  height: 1px;
+  background: #d4a07a;
+  margin: 0 auto 1.5rem;
+}
+
+.cover-date {
+  text-align: center;
+  font-size: 12px;
+  color: #c0906a;
+  font-style: italic;
+}
+
+.page-heading {
+  width: 100%;
+  font-size: 15px;
+  font-weight: normal;
+  color: #c0504d;
+  font-style: italic;
+  border-bottom: 1px solid #e8d0bc;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+}
+
+.page-body {
+  font-size: 14.5px;
+  line-height: 2;
+  color: #2c1a0e;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.firma {
+  font-style: italic;
+  font-size: 14px;
+  color: #8a5a3a;
+  margin-top: auto;
+  padding-top: 12px;
+  text-align: right;
+  position: relative;
+  z-index: 1;
+}
+
+.book-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px 14px 28px;
+  border-top: 1px solid #e8d0bc;
+  background: #fff9f5;
+}
+
+.book-nav button {
+  background: transparent;
+  border: 1px solid #d4a87a;
+  color: #8a5a3a;
+  border-radius: 999px;
+  padding: 5px 18px;
+  font-size: 13px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.book-nav button:hover {
+  background: #f5e8d8;
+}
+
+.book-nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+  background: transparent;
+}
+
+.nav-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d4c4b0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dot.active {
+  background: #c0504d;
+  transform: scale(1.3);
+}
+
+.corner-fold {
+  position: absolute;
+  bottom: 30px;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-bottom: 18px solid #e8d0bc;
+  opacity: 0.6;
+}
+
+/* Móvil */
+@media only screen and (max-width: 768px) {
+  .book {
+    max-width: calc(100vw - 24px);
+  }
+
+  .page {
+    padding: 1.5rem 1.5rem 1.5rem 1.2rem;
+  }
+
+  .page-body {
+    font-size: 13.5px;
+  }
+}
+
+/* Animación flotante */
+@keyframes flotar {
+  from,
+  to {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(0, -8px);
+  }
+}
+
+@keyframes brillo {
+  from,
+  to {
+    text-shadow:
+      0 0 3px #fff,
+      0 0 6px #ff4d6d,
+      0 0 9px #ff4d6d;
+  }
+  50% {
+    text-shadow:
+      0 0 6px #fff,
+      0 0 12px #ff4d6d,
+      0 0 18px #ff4d6d;
+  }
+}
+
+/*Confeti Delante*/
+#canvas2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Móvil (≤768px): layout táctil y escala de la escena                      */
+/* -------------------------------------------------------------------------- */
+
+@media only screen and (max-width: 768px) {
+  /* Evitar resaltado azul y selección accidental al tocar */
+  * {
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+  }
+
+  /* Mesa */
+  .soporte {
+    width: 370px;
+    left: -6px;
+  }
+
+  .soporte::before {
+    width: 100px;
+    height: 1000px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 18px;
+  }
+
+  .soporte::after {
+    width: 95px;
+    height: 1000px;
+    left: 85px;
+  }
+
+  /* Mensaje */
+  .happy-birthday {
+    top: -100%;
+    left: 120px;
+  }
+
+  /* Objetos sobre la mesa */
+  .portaretrato {
+    transform: scale(0.75);
+    left: 65px;
+    bottom: -12px;
+  }
+
+  .pastel {
+    transform: scale(0.75);
+    left: 15px;
+    bottom: -20px;
+  }
+
+  .caja {
+    transform: scale(0.75);
+    left: -65px;
+    bottom: -26px;
+  }
+
+  .vela {
+    transform: scale(0.75);
+    bottom: 94px;
+    left: 145px;
+  }
+
+  .llama {
+    bottom: 160px;
+    left: 142px;
+  }
+
+  @media only screen and (max-width: 400px) {
+    .soporte {
+      width: 300px;
+    }
+
+    .soporte::after {
+      left: 45px;
+      top: 20px;
+    }
+
+    .happy-birthday {
+      font-size: 36px;
+      top: -100%;
+      left: 130px;
+    }
+
+    .portaretrato {
+      transform: scale(0.65);
+      left: 92px;
+      bottom: -16px;
+    }
+
+    .pastel {
+      transform: scale(0.63);
+      left: 17px;
+      bottom: -27px;
+    }
+
+    .caja {
+      transform: scale(0.65);
+      left: -100px;
+      bottom: -35px;
+    }
+
+    .vela {
+      transform: scale(0.65);
+      bottom: 74px;
+      left: 160px;
+    }
+
+    .llama {
+      bottom: 138px;
+      left: 157px;
+    }
+  }
+}
